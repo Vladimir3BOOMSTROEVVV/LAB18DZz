@@ -5,7 +5,7 @@
 int readfile(const char* fname, Train trains[], int max_n) {
     FILE* f = fopen(fname, "rt");
     if (f == NULL) {
-        printf("Ошибка открытия файла %s для чтения!\n", fname);
+        printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° %s РґР»СЏ С‡С‚РµРЅРёСЏ!\n", fname);
         return -1;
     }
 
@@ -19,27 +19,27 @@ int readfile(const char* fname, Train trains[], int max_n) {
     }
 
     fclose(f);
-    return count; // возвращаем, сколько поездов удалось прочитать
+    return count; // РІРѕР·РІСЂР°С‰Р°РµРј, СЃРєРѕР»СЊРєРѕ РїРѕРµР·РґРѕРІ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ
 }
 
 Train input_train(void) {
     Train t;
-    printf("Номер поезда: ");
+    printf("РќРѕРјРµСЂ РїРѕРµР·РґР°: ");
     scanf("%d", &t.num);
-    printf("Пункт отбытия: ");
+    printf("РџСѓРЅРєС‚ РѕС‚Р±С‹С‚РёСЏ: ");
     scanf("%29s", t.punkt_otb);
-    printf("Время отбытия (часы минуты): ");
+    printf("Р’СЂРµРјСЏ РѕС‚Р±С‹С‚РёСЏ (С‡Р°СЃС‹ РјРёРЅСѓС‚С‹): ");
     scanf("%d %d", &t.h_otb, &t.m_otb);
-    printf("Пункт прибытия: ");
+    printf("РџСѓРЅРєС‚ РїСЂРёР±С‹С‚РёСЏ: ");
     scanf("%29s", t.punkt_prib);
-    printf("Время прибытия (часы минуты): ");
+    printf("Р’СЂРµРјСЏ РїСЂРёР±С‹С‚РёСЏ (С‡Р°СЃС‹ РјРёРЅСѓС‚С‹): ");
     scanf("%d %d", &t.h_prib, &t.m_prib);
     printf("\n");
     return t;
 }
 
 void print_train(Train t) {
-    printf("Поезд %d: %s (%02d:%02d) -> %s (%02d:%02d)\n",
+    printf("РџРѕРµР·Рґ %d: %s (%02d:%02d) -> %s (%02d:%02d)\n",
         t.num, t.punkt_otb, t.h_otb, t.m_otb,
         t.punkt_prib, t.h_prib, t.m_prib);
 }
@@ -50,20 +50,20 @@ int check(Train t) {
     if (t_prib < t_otb) {
         t_prib += 24 * 60;
     }
-    return (t_prib - t_otb) > 440; // 7 ч 20 мин = 440 мин
+    return (t_prib - t_otb) > 440; // 7 С‡ 20 РјРёРЅ = 440 РјРёРЅ
 }
 
 int writefile(const char* fname, Train trains[], int n) {
     FILE* f = fopen(fname, "wt");
     if (f == NULL) {
-        printf("Ошибка открытия файла для записи\n");
+        printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° РґР»СЏ Р·Р°РїРёСЃРё\n");
         return 0;
     }
 
     int found = 0;
     for (int i = 0; i < n; i++) {
         if (check(trains[i])) {
-            fprintf(f, "Поезд %d: %s (%02d:%02d) -> %s (%02d:%02d)\n",
+            fprintf(f, "РџРѕРµР·Рґ %d: %s (%02d:%02d) -> %s (%02d:%02d)\n",
                 trains[i].num, trains[i].punkt_otb, trains[i].h_otb, trains[i].m_otb,
                 trains[i].punkt_prib, trains[i].h_prib, trains[i].m_prib);
             found = 1;
@@ -71,7 +71,7 @@ int writefile(const char* fname, Train trains[], int n) {
     }
 
     if (!found) {
-        fprintf(f, "Поездов со временем в пути более 7 часов 20 минут не найдено.\n");
+        fprintf(f, "РџРѕРµР·РґРѕРІ СЃРѕ РІСЂРµРјРµРЅРµРј РІ РїСѓС‚Рё Р±РѕР»РµРµ 7 С‡Р°СЃРѕРІ 20 РјРёРЅСѓС‚ РЅРµ РЅР°Р№РґРµРЅРѕ.\n");
     }
 
     fclose(f);
